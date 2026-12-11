@@ -2,7 +2,7 @@
 accompanistPermissions = "0.37.3"
 activity-compose = "1.13.0"
 activityKtx = "1.13.0"
-agp = "9.2.1"
+agp = "9.5.2"
 androidIdenticons = "v11"
 appcompat = "1.7.1"
 appintro = "6.3.1"
@@ -57,6 +57,7 @@ ktor-server-websockets = "3.5.0"
 legacySupportV4 = "1.0.0"
 lifecycle = "2.11.0"
 lifecycle-service = "2.11.0"
+lifecycleReactivestreamsKtx = "2.11.0"
 material = "1.14.0"
 material3 = "1.4.0"
 mgrs = "2.1.3"
@@ -92,6 +93,9 @@ rxjava2Extras = "0.2.2"
 rxjava2ExtrasVersion = "0.2.2"
 rxJavaVersion = "2.2.21"
 rxrelay = "2.1.1"
+sdkCore = "0.2.0"
+sdkStorageSqldelight = "0.2.0"
+sdkTransportTcp = "0.2.0"
 security-crypto = "1.1.0"
 sqliteAndroid = "3.49.0"
 startup-runtime = "1.2.0"
@@ -110,6 +114,7 @@ zxing-android-embedded = "4.3.0"
 zxing-core = "3.5.4" #do not update
 
 [libraries]
+androidx-lifecycle-reactivestreams-ktx = { module = "androidx.lifecycle:lifecycle-reactivestreams-ktx", version.ref = "lifecycleReactivestreamsKtx" }
 gradle = { group = "com.android.tools.build", name = "gradle", version.ref = "agp" }
 hilt-android = { group = "com.google.dagger", name = "hilt-android", version.ref = "hilt" }
 accompanist-permissions = { module = "com.google.accompanist:accompanist-permissions", version.ref = "accompanistPermissions" }
@@ -235,6 +240,10 @@ rxjava = { module = "io.reactivex.rxjava2:rxjava", version.ref = "rxJavaVersion"
 rxjava2-debug = { module = "com.akaita.java:rxjava2-debug", version.ref = "rxjava2-debug" }
 rxjava2-extras = { module = "com.github.davidmoten:rxjava2-extras", version.ref = "rxjava2Extras" }
 rxrelay = { module = "com.jakewharton.rxrelay2:rxrelay", version.ref = "rxrelay" }
+sdk-core = { module = "org.meshtastic:sdk-core", version.ref = "sdkCore" }
+sdk-storage-sqldelight = { module = "org.meshtastic:sdk-storage-sqldelight", version.ref = "sdkStorageSqldelight" }
+sdk-transport-tcp = { module = "org.meshtastic:sdk-transport-tcp", version.ref = "sdkTransportTcp" }
+sdk-transport-ble = { module = "org.meshtastic:sdk-transport-ble", version.ref = "sdkTransportTcp" }
 sqlite-android = { module = "com.github.requery:sqlite-android", version.ref = "sqliteAndroid" }
 streamsupport-minifuture = { group = "net.sourceforge.streamsupport", name = "streamsupport-minifuture", version.ref = "streamsupport-minifuture" }
 usb-serial-android = { group = "com.github.mik3y", name = "usb-serial-for-android", version.ref = "usb-serial-android" }
