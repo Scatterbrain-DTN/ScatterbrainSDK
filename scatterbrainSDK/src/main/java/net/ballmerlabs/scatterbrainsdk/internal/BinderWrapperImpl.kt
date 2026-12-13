@@ -36,6 +36,8 @@ import net.ballmerlabs.scatterbrainsdk.BinderWrapper.Companion.BIND_PACKAGE
 import net.ballmerlabs.scatterbrainsdk.BinderWrapper.Companion.TAG
 import net.ballmerlabs.scatterbrainsdk.BoolCallback
 import net.ballmerlabs.scatterbrainsdk.ByteArrayCallback
+import net.ballmerlabs.scatterbrainsdk.ConnectedDevice
+import net.ballmerlabs.scatterbrainsdk.ConnectedDeviceCallback
 import net.ballmerlabs.scatterbrainsdk.DesktopApp
 import net.ballmerlabs.scatterbrainsdk.HandshakeCallback
 import net.ballmerlabs.scatterbrainsdk.HandshakeResult
@@ -107,6 +109,21 @@ class BinderWrapperImpl @Inject constructor(
             } }
     }
 
+    override suspend fun getConnectedDevices(): List<ConnectedDevice>  {
+        val binder = binderProvider.getAsync()
+        return suspendCancellableCoroutine { c ->
+            binder.getConnectedDevices(object : ConnectedDeviceCallback.Stub() {
+                override fun onError(error: String?) {
+                    c.resumeWithException(IllegalStateException(error))
+                }
+
+                override fun onResult(result: Array<out ConnectedDevice>?) {
+                    c.resume(result?.toList()?:listOf())
+                }
+            })
+        }
+    }
+
     override suspend fun getIdentity(fingerprint: UUID): Identity? = withContext(Dispatchers.IO) {
         val binder = binderProvider.getAsync()
 
@@ -164,6 +181,10 @@ class BinderWrapperImpl @Inject constructor(
 
     override fun observeLuid(): LiveData<ParcelUuid> {
         return handlers.luidState
+    }
+
+    override fun observeRouterData(): LiveData<RouterData> {
+        return handlers.routerData
     }
 
     override suspend fun isDiscovering(): Boolean = withContext(Dispatchers.IO) {

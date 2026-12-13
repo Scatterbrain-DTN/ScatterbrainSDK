@@ -46,10 +46,12 @@ class ScatterbrainApi(applicationContext: Context?) {
         const val DEFAULT_MIME = "application/octet-stream"
         const val BROADCAST_EVENT = "net.ballmerlabs.scatterroutingservice.broadcast.NETWORK_EVENT"
         const val STATE_EVENT = "net.ballmerlabs.scatterroutingservice.broadcast.ROUTER_STATE"
+        const val DATA_EVENT = "net.ballmerlabs.scatterroutingservice.broadcast.ROUTER_DATA"
         const val PAIRING_EVENT = "net.ballmerlabs.scatterroutingservice.broadcast.DESKTOP_PAIRING"
         const val IMPORT_IDENTITY_ACTION = "net.ballmerlabs.scatterroutingservice.IMPORT_IDENTITY_ACTION"
         const val EXTRA_IDENTITY_RESULT = "net.ballmerlabs.scatterroutingservice.EXTRA_IDENTITY_RESULT"
         const val EXTRA_ROUTER_STATE = "net.ballmerlabs.scatterroutingservice.EXTRA_ROUTER_STATE"
+        const val EXTRA_ROUTER_DATA = "net.ballmerlabs.scatterroutingservice.EXTRA_ROUTER_DATA"
         const val EXTRA_NUM_IDENTITIES = "net.ballmerlabs.scatterroutingservice.EXTRA_NUM_IDENTITIES"
         val IMPORT_IDENTITY_COMPONENT = ComponentName(PACKAGE_NAME,
             "$PACKAGE_NAME.ui.identity.IdentityImportActivity"

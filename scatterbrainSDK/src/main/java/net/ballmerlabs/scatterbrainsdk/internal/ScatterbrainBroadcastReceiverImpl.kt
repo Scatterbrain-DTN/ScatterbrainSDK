@@ -14,7 +14,9 @@ import net.ballmerlabs.scatterbrainsdk.HandshakeResult
 import net.ballmerlabs.scatterbrainsdk.PairingState
 import net.ballmerlabs.scatterbrainsdk.RouterState
 import net.ballmerlabs.scatterbrainsdk.ScatterbrainApi.Companion.BROADCAST_EVENT
+import net.ballmerlabs.scatterbrainsdk.ScatterbrainApi.Companion.DATA_EVENT
 import net.ballmerlabs.scatterbrainsdk.ScatterbrainApi.Companion.EXTRA_LUID
+import net.ballmerlabs.scatterbrainsdk.ScatterbrainApi.Companion.EXTRA_ROUTER_DATA
 import net.ballmerlabs.scatterbrainsdk.ScatterbrainApi.Companion.EXTRA_ROUTER_STATE
 import net.ballmerlabs.scatterbrainsdk.ScatterbrainApi.Companion.EXTRA_TRANSACTION_RESULT
 import net.ballmerlabs.scatterbrainsdk.ScatterbrainApi.Companion.PAIRING_EVENT
@@ -31,6 +33,7 @@ data class Handlers(
     val luidState: MutableLiveData<ParcelUuid> = MutableLiveData(),
     val desktopPairing: MutableLiveData<PairingState> = MutableLiveData(),
     val routerState: MutableLiveData<RouterState> = MutableLiveData(),
+    val routerData: MutableLiveData<RouterData> = MutableLiveData(),
     val callbacks: ConcurrentHashMap<suspend (HandshakeResult) -> Unit, Boolean> = ConcurrentHashMap(),
 ) {
     fun addOnReceiveCallback(func: suspend (HandshakeResult) -> Unit) {
@@ -53,6 +56,7 @@ class ScatterbrainBroadcastReceiverImpl @Inject constructor() : BroadcastReceive
             addAction(BROADCAST_EVENT)
             addAction(STATE_EVENT)
             addAction(PAIRING_EVENT)
+            addAction(DATA_EVENT)
         }
     @Inject
     lateinit var context: Context
@@ -83,6 +87,14 @@ class ScatterbrainBroadcastReceiverImpl @Inject constructor() : BroadcastReceive
                             intent.getParcelableExtra<RouterState>(EXTRA_ROUTER_STATE)
                         if (state != null) {
                             handler.routerState.postValue(state)
+                        }
+                    }
+
+                    DATA_EVENT -> {
+                        val data = intent.getParcelableExtra<RouterData>(EXTRA_ROUTER_DATA)
+                        if (data != null) {
+                            Log.v(TAG, "got data event: $data")
+                            handler.routerData.postValue(data)
                         }
                     }
 

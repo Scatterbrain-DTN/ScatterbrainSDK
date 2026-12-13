@@ -1,5 +1,7 @@
 package net.ballmerlabs.scatterbrainsdk.internal
 
+import android.bluetooth.BluetoothAdapter
+import android.bluetooth.BluetoothManager
 import android.content.Context
 import dagger.*
 import kotlinx.coroutines.CoroutineScope
@@ -50,6 +52,12 @@ interface SdkComponent {
             @Named(SCOPE_DEFAULT)
             fun providesCorutineScope(): CoroutineScope {
                 return CoroutineScope(Dispatchers.Default)
+            }
+
+            @Provides
+            @Singleton
+            fun providesBluetoothManager(ctx: Context): BluetoothManager {
+                return ctx.getSystemService(Context.BLUETOOTH_SERVICE) as BluetoothManager
             }
         }
     }

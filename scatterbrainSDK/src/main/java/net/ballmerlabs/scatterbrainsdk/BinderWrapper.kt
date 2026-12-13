@@ -12,6 +12,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.withContext
+import net.ballmerlabs.scatterbrainsdk.internal.RouterData
 import java.util.Date
 import java.util.UUID
 
@@ -304,6 +305,13 @@ interface BinderWrapper {
     fun observeBinderState(): LiveData<BinderState>
 
     /**
+     * Returns a LiveData providing internal events from the router
+     *
+     * @return livedata
+     */
+    fun observeRouterData(): LiveData<RouterData>
+
+    /**
      * Unregisters the internal BroadcastReceiver for Scatterbrain events.
      * This must be called to use the Scatterbrain SDK
      */
@@ -385,6 +393,8 @@ interface BinderWrapper {
     suspend fun merkleRebuild()
 
     fun observeIdentitiesLiveData(): LiveData<ImmutableList<Identity>>
+
+    suspend fun getConnectedDevices(): List<ConnectedDevice>
 
     val coroutineScope: CoroutineScope
 

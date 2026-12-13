@@ -12,6 +12,7 @@ import net.ballmerlabs.scatterbrainsdk.PermissionCallback;
 import net.ballmerlabs.scatterbrainsdk.HandshakeCallback;
 import net.ballmerlabs.scatterbrainsdk.SbAppCallback;
 import net.ballmerlabs.scatterbrainsdk.MeshtasticConnectionConfig;
+import net.ballmerlabs.scatterbrainsdk.ConnectedDeviceCallback;
 
 interface ScatterbrainBinderApi {
 
@@ -122,4 +123,5 @@ interface ScatterbrainBinderApi {
 
     oneway void rebuildMerkle(in UnitCallback callback);
 
+    oneway void getConnectedDevices(in ConnectedDeviceCallback callback);
 }
