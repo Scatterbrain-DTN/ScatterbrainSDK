@@ -1,5 +1,7 @@
 package net.ballmerlabs.scatterbrainsdk
 
+import android.graphics.Color
+
 enum class ConnectedDeviceState {
     CONNECTED,
     CONNECTING,
@@ -14,6 +16,16 @@ enum class ConnectedDeviceState {
             CONNECTING -> "Connecting"
             DISCONNECTING -> "Disconnecting"
             RECONNECTING -> "Reconnecting"
+        }
+    }
+
+    fun color(): Int {
+        return when(this) {
+            CONNECTED -> Color.GREEN
+            CONNECTING -> Color.YELLOW
+            DISCONNECTING -> Color.MAGENTA
+            DISCONNECTED -> Color.RED
+            RECONNECTING -> Color.YELLOW
         }
     }
 }
