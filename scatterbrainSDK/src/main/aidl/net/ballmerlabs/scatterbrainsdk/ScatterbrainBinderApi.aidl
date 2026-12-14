@@ -111,7 +111,7 @@ interface ScatterbrainBinderApi {
 
     oneway void removeDesktopApp(in byte[] pubkey, in UnitCallback callback);
 
-    oneway void connectMeshtastic(in MeshtasticConnectionConfig config, in BoolCallback callback);
+    oneway void connectMeshtastic(in MeshtasticConnectionConfig config, in boolean auto, in BoolCallback callback);
 
     oneway void meshtasticSync(in UnitCallback callback);
 

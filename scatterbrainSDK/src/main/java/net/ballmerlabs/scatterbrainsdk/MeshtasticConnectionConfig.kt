@@ -1,11 +1,12 @@
 package net.ballmerlabs.scatterbrainsdk
 
-import android.bluetooth.BluetoothDevice
 import android.os.Bundle
 import android.os.Parcelable
 import kotlinx.parcelize.Parcelize
+import kotlinx.serialization.Serializable
 
 @Parcelize
+@Serializable
 data class MeshtasticConnectionConfig(
     val mode: MeshtasticMode,
     val connection: String

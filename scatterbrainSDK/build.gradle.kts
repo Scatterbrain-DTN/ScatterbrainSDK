@@ -13,6 +13,7 @@ plugins {
     id("signing")
     id("kotlin-parcelize")
     id("org.jetbrains.kotlin.plugin.compose") version "2.4.0"
+    id("org.jetbrains.kotlin.plugin.serialization")
 }
 
 apply(from = "../scripts/version.gradle.kts")
