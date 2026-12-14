@@ -384,6 +384,8 @@ interface BinderWrapper {
 
     suspend fun syncMeshtastic()
 
+    suspend fun disconnectMeshtastic()
+
     suspend fun purgeIdentities(purge: Boolean)
 
     suspend fun purgeIdentity(fingerprint: UUID, purge: Boolean)

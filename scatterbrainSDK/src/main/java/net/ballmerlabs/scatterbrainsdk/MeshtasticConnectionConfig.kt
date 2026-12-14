@@ -9,7 +9,8 @@ import kotlinx.serialization.Serializable
 @Serializable
 data class MeshtasticConnectionConfig(
     val mode: MeshtasticMode,
-    val connection: String
+    val connection: String,
+    val disable: Boolean = false
 ): Parcelable {
     fun key() = "$mode:$connection"
     fun connectedDevice(state: ConnectedDeviceState): ConnectedDevice {

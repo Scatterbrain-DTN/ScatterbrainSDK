@@ -113,6 +113,8 @@ interface ScatterbrainBinderApi {
 
     oneway void connectMeshtastic(in MeshtasticConnectionConfig config, in boolean auto, in BoolCallback callback);
 
+    oneway void disconnectMeshtastic(in UnitCallback callback);
+
     oneway void meshtasticSync(in UnitCallback callback);
 
     oneway void purge(long startDate, long endDate, in UnitCallback callback);

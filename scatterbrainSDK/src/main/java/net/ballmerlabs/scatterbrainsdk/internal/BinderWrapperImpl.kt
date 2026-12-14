@@ -842,6 +842,26 @@ class BinderWrapperImpl @Inject constructor(
     }
 
 
+    override suspend fun disconnectMeshtastic() = withContext(Dispatchers.IO) {
+        val conn = binderProvider.getAsync()
+        suspendCancellableCoroutine { c ->
+            try {
+                conn.disconnectMeshtastic(object : UnitCallback.Stub() {
+                    override fun onError(error: String?) {
+                        c.resumeWithException(IllegalStateException(error))
+                    }
+
+                    override fun onComplete() {
+                        c.resume(Unit)
+                    }
+                })
+            } catch (exc: Exception) {
+                c.resumeWithException(exc)
+            }
+        }
+    }
+
+
     override suspend fun syncMeshtastic() {
         return suspendCancellableCoroutine { c ->
             defaultScope.launch(Dispatchers.IO) {
