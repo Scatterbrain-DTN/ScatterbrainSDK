@@ -8,5 +8,6 @@ import kotlinx.parcelize.Parcelize
 data class ConnectedDevice(
     val name: String,
     val type: ConnectedDeviceType,
-    val params: Bundle
+    val params: Bundle,
+    val state: ConnectedDeviceState
 ): Parcelable

@@ -11,7 +11,7 @@ data class MeshtasticConnectionConfig(
     val connection: String
 ): Parcelable {
     fun key() = "$mode:$connection"
-    fun connectedDevice(): ConnectedDevice {
+    fun connectedDevice(state: ConnectedDeviceState): ConnectedDevice {
         return when(mode) {
             MeshtasticMode.BLUETOOTH -> {
                 ConnectedDevice(
@@ -19,7 +19,8 @@ data class MeshtasticConnectionConfig(
                     params =  Bundle().apply {
                         putString("mac", connection)
                     },
-                    name = connection
+                    name = connection,
+                    state = state
                 )
             }
             MeshtasticMode.TCP -> {
@@ -28,7 +29,8 @@ data class MeshtasticConnectionConfig(
                     params = Bundle().apply {
                         putString("connection", connection)
                     },
-                    name = "tcp device"
+                    name = "tcp device",
+                    state = state
                 )
             }
         }
