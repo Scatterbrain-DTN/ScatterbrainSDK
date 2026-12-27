@@ -880,12 +880,12 @@ class BinderWrapperImpl @Inject constructor(
     }
 
 
-    override suspend fun startMeshtastic(config: MeshtasticConnectionConfig, auto: Boolean): Boolean {
+    override suspend fun startMeshtastic(config: MeshtasticConnectionConfig): Boolean {
         return suspendCancellableCoroutine { c ->
             defaultScope.launch(Dispatchers.IO) {
                 val binder = binderProvider.getAsync()
                 try {
-                    binder.connectMeshtastic(config, auto,object: BoolCallback.Stub() {
+                    binder.connectMeshtastic(config, object: BoolCallback.Stub() {
                         override fun onError(error: String) {
                             c.resumeWithException(IllegalStateException(error))
                         }
