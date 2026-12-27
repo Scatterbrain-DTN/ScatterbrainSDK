@@ -1,4 +1,3 @@
-import org.gradle.internal.extensions.core.extra
 import org.gradle.kotlin.dsl.extra
 import org.gradle.kotlin.dsl.invoke
 

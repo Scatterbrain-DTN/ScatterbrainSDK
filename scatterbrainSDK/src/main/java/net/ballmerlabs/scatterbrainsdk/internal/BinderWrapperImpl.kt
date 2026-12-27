@@ -3,7 +3,6 @@ package net.ballmerlabs.scatterbrainsdk.internal
 import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
-import android.graphics.Mesh
 import android.net.Uri
 import android.os.ParcelUuid
 import android.os.RemoteException
@@ -44,7 +43,6 @@ import net.ballmerlabs.scatterbrainsdk.HandshakeResult
 import net.ballmerlabs.scatterbrainsdk.Identity
 import net.ballmerlabs.scatterbrainsdk.IdentityCallback
 import net.ballmerlabs.scatterbrainsdk.MeshtasticConnectionConfig
-import net.ballmerlabs.scatterbrainsdk.MeshtasticMode
 import net.ballmerlabs.scatterbrainsdk.NamePackage
 import net.ballmerlabs.scatterbrainsdk.PairingState
 import net.ballmerlabs.scatterbrainsdk.PermissionCallback
