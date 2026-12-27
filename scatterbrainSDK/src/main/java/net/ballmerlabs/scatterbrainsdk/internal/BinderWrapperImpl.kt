@@ -81,7 +81,7 @@ class BinderWrapperImpl @Inject constructor(
     override val coroutineScope: CoroutineScope
         get() = defaultScope
 
-    override suspend fun startService() = withContext(Dispatchers.IO) {
+    override suspend fun startService() {
         if (!isConnected()) {
             val startIntent = Intent(BIND_ACTION)
             startIntent.`package` = BIND_PACKAGE
@@ -89,9 +89,8 @@ class BinderWrapperImpl @Inject constructor(
         }
     }
 
-    override suspend fun unbindService() = withContext(Dispatchers.IO) {
+    override suspend fun unbindService() {
         binderProvider.unbindService()
-        Unit
     }
 
     override fun observeIdentitiesLiveData(): LiveData<ImmutableList<Identity>> {
@@ -124,10 +123,10 @@ class BinderWrapperImpl @Inject constructor(
         }
     }
 
-    override suspend fun getIdentity(fingerprint: UUID): Identity? = withContext(Dispatchers.IO) {
+    override suspend fun getIdentity(fingerprint: UUID): Identity? {
         val binder = binderProvider.getAsync()
 
-        callbackFlow {
+        return callbackFlow {
             binder.getIdentity(ParcelUuid(fingerprint), object : IdentityCallback.Stub() {
                 override fun onError(error: String) {
                     cancel(error)
@@ -294,9 +293,8 @@ class BinderWrapperImpl @Inject constructor(
         binderProvider.getAsync().identities
     }
 
-    override suspend fun bindService(timeout: Long) = withContext(Dispatchers.IO) {
+    override suspend fun bindService(timeout: Long) {
         binderProvider.getAsync(timeout)
-        Unit
     }
 
     override suspend fun stopService() {
@@ -536,11 +534,9 @@ class BinderWrapperImpl @Inject constructor(
                 try {
                     val ld = handlers.handshakeResult.switchMap { v ->
                         liveData {
-                            withContext(Dispatchers.IO) {
-                                if (v.messages > 0) {
-                                    val m = getScatterMessages(application, limit).toList()
-                                    emit(m)
-                                }
+                            if (v.messages > 0) {
+                                val m = getScatterMessages(application, limit).toList()
+                                emit(m)
                             }
                         }
                     }
@@ -557,9 +553,9 @@ class BinderWrapperImpl @Inject constructor(
 
     }
 
-    override suspend fun generateIdentity(name: String): Identity = withContext(Dispatchers.IO) {
+    override suspend fun generateIdentity(name: String): Identity {
         val binder = binderProvider.getAsync()
-        callbackFlow {
+        return callbackFlow {
             binder.generateIdentity(name, object : IdentityCallback.Stub() {
                 override fun onError(error: String) {
                     cancel(error)
@@ -603,11 +599,10 @@ class BinderWrapperImpl @Inject constructor(
         }
     }
 
-    override suspend fun deauthorizeIdentity(identity: UUID, packageName: String) =
-        withContext(Dispatchers.IO) {
-            Log.v(TAG, "deauthorizing $packageName")
-            binderProvider.getAsync().deauthorizeApp(ParcelUuid(identity), packageName)
-        }
+    override suspend fun deauthorizeIdentity(identity: UUID, packageName: String) {
+        Log.v(TAG, "deauthorizing $packageName")
+        binderProvider.getAsync().deauthorizeApp(ParcelUuid(identity), packageName)
+    }
 
     override suspend fun getPermissions(identity: UUID): List<NamePackage> {
         val binder = binderProvider.getAsync()
@@ -842,9 +837,9 @@ class BinderWrapperImpl @Inject constructor(
     }
 
 
-    override suspend fun disconnectMeshtastic() = withContext(Dispatchers.IO) {
+    override suspend fun disconnectMeshtastic() {
         val conn = binderProvider.getAsync()
-        suspendCancellableCoroutine { c ->
+        suspendCancellableCoroutine<Unit> { c ->
             try {
                 conn.disconnectMeshtastic(object : UnitCallback.Stub() {
                     override fun onError(error: String?) {
@@ -1056,19 +1051,19 @@ class BinderWrapperImpl @Inject constructor(
         }
     }
 
-    override suspend fun startDiscover() = withContext(Dispatchers.IO) {
+    override suspend fun startDiscover() {
         binderProvider.getAsync().startDiscovery()
     }
 
-    override suspend fun startPassive() = withContext(Dispatchers.IO) {
+    override suspend fun startPassive() {
         binderProvider.getAsync().startPassive()
     }
 
-    override suspend fun stopDiscover() = withContext(Dispatchers.IO) {
+    override suspend fun stopDiscover() {
         binderProvider.getAsync().stopDiscovery()
     }
 
-    override suspend fun stopPassive() = withContext(Dispatchers.IO) {
+    override suspend fun stopPassive() {
         binderProvider.getAsync().stopPassive()
     }
 
@@ -1080,9 +1075,7 @@ class BinderWrapperImpl @Inject constructor(
         broadcastReceiver.unregister()
     }
 
-    override suspend fun isConnected(): Boolean = withContext(Dispatchers.IO) {
-        binderProvider.isConnected()
-    }
+    override suspend fun isConnected(): Boolean = binderProvider.isConnected()
 
     override fun observePairingAttempts(): LiveData<PairingState> {
         return handlers.desktopPairing
