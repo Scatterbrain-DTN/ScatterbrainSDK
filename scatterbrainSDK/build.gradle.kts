@@ -54,6 +54,12 @@ android {
         aidl = true
     }
 
+    publishing {
+        singleVariant("release") {
+            withJavadocJar()
+        }
+    }
+
 //    packagingOptions {
 //        exclude = "lib/x86/libsqlite3x.so"
 //        exclude "lib/armeabi-v7a/libsqlite3x.so"

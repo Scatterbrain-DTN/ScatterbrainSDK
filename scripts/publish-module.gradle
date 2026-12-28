@@ -32,6 +32,7 @@ afterEvaluate {
                 artifactId PUBLISH_ARTIFACT_ID
                 version PUBLISH_VERSION
 
+                from components.release
                 artifact androidSourcesJar
 
                 pom {
