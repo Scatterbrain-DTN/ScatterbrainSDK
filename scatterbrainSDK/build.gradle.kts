@@ -3,12 +3,12 @@ import org.gradle.kotlin.dsl.extra
 
 plugins {
     id("com.android.library")
-    id("org.jetbrains.dokka") version "2.2.0"
+    id("org.jetbrains.dokka") version "2.3.1"
     id("maven-publish")
     id("com.google.devtools.ksp")
     id("signing")
     id("kotlin-parcelize")
-    id("org.jetbrains.kotlin.plugin.compose") version "2.4.0"
+    id("org.jetbrains.kotlin.plugin.compose") version "2.5.0"
     id("org.jetbrains.kotlin.plugin.serialization")
 }
 
